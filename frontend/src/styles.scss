@@ -1,0 +1,43 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+.alert-verde {
+  background-color: #e8f5e9 !important;
+  border-left: 6px solid #388e3c !important;
+  color: #1b5e20;
+
+  .alert-icon { color: #388e3c; }
+  .severity-badge { background-color: #388e3c; }
+}
+
+.alert-amarelo {
+  background-color: #fffde7 !important;
+  border-left: 6px solid #f9a825 !important;
+  color: #f57f17;
+
+  .alert-icon { color: #f9a825; }
+  .severity-badge { background-color: #f9a825; }
+}
+
+.alert-laranja {
+  background-color: #fff3e0 !important;
+  border-left: 6px solid #ef6c00 !important;
+  color: #bf360c;
+
+  .alert-icon { color: #ef6c00; }
+  .severity-badge { background-color: #ef6c00; }
+}
+
+.alert-vermelho {
+  background-color: #ffebee !important;
+  border-left: 6px solid #c62828 !important;
+  color: #b71c1c;
+
+  .alert-icon { color: #c62828; }
+  .severity-badge { background-color: #c62828; }
+}

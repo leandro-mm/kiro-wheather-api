@@ -1,0 +1,135 @@
+<mat-toolbar color="primary">
+  <mat-icon>cloud</mat-icon>
+  <span style="margin-left: 8px">Weather CEP</span>
+</mat-toolbar>
+
+<div class="page-container">
+  <!-- Search card -->
+  <mat-card class="search-card">
+    <mat-card-content>
+      <div class="search-row">
+        <mat-form-field appearance="outline" class="cep-field">
+          <mat-label>CEP</mat-label>
+          <input
+            matInput
+            [(ngModel)]="cepInput"
+            placeholder="Ex: 01310-100"
+            maxlength="9"
+            (keyup.enter)="search()"
+          />
+          <mat-icon matSuffix>location_on</mat-icon>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="search()"
+          [disabled]="loading()"
+          class="search-btn"
+        >
+          <mat-icon>search</mat-icon>
+          Buscar
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Buscando dados...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (errorMsg()) {
+    <mat-card class="error-card">
+      <mat-card-content>
+        <div class="error-row">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMsg() }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Weather result -->
+  @if (weather(); as w) {
+    <mat-card class="weather-card">
+      <mat-card-header>
+        <mat-card-title>{{ w.cidade }}, {{ w.uf }}</mat-card-title>
+        <mat-card-subtitle>CEP {{ w.cep }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="weather-metrics">
+          <!-- Temperature -->
+          <div class="metric-box">
+            <mat-icon class="metric-icon temp-icon">thermostat</mat-icon>
+            <div class="metric-value">{{ w.temperatura }}°C</div>
+            <div class="metric-label">Temperatura</div>
+          </div>
+
+          <!-- Rain chance -->
+          <div class="metric-box">
+            <mat-icon class="metric-icon rain-icon">{{ getRainIcon(w.chance_chuva) }}</mat-icon>
+            <div class="metric-value">{{ w.chance_chuva }}%</div>
+            <div class="metric-label">Chance de chuva</div>
+          </div>
+        </div>
+
+        <mat-divider style="margin: 24px 0"></mat-divider>
+
+        <!-- Alerts section -->
+        <div class="alerts-header">
+          <mat-icon>warning_amber</mat-icon>
+          <h3>Alertas do INMET</h3>
+        </div>
+
+        @if (w.alertas.length === 0) {
+          <div class="no-alerts">
+            <mat-icon style="color: #388e3c">check_circle</mat-icon>
+            <span>Nenhum alerta ativo para esta localização.</span>
+          </div>
+        } @else {
+          <div class="alerts-list">
+            @for (alert of w.alertas; track alert.descricao) {
+              <div class="alert-card" [ngClass]="alertClass(alert)">
+                <div class="alert-top-row">
+                  <mat-icon class="alert-icon">{{ alertIcon(alert) }}</mat-icon>
+                  <span class="alert-title">{{ alert.descricao }}</span>
+                  @if (alert.severidade) {
+                    <span class="severity-badge">{{ alert.severidade }}</span>
+                  }
+                </div>
+
+                <div class="alert-details">
+                  @if (alert.data_inicio) {
+                    <span>
+                      <strong>Início:</strong>
+                      {{ formatDate(alert.data_inicio, alert.hora_inicio) }}
+                    </span>
+                  }
+                  @if (alert.data_fim) {
+                    <span>
+                      <strong>Fim:</strong>
+                      {{ formatDate(alert.data_fim, alert.hora_fim) }}
+                    </span>
+                  }
+                </div>
+
+                @if (alert.instrucoes) {
+                  <div class="alert-instructions">
+                    <mat-icon style="font-size:16px; height:16px; width:16px">info</mat-icon>
+                    {{ alert.instrucoes }}
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
