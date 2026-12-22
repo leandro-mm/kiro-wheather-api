@@ -1,4 +1,9 @@
-<<<<<<< HEAD
+## Feito com Kiro
+
+Este projeto foi criado do zero via conversação com o **[Kiro](https://kiro.dev)**, assistente de IA da AWS voltado para desenvolvimento de software. Desde a escolha das APIs até a geração de todos os arquivos de código, configuração Docker e este README, tudo foi produzido através de prompts em linguagem natural — sem edição manual de código.
+
+---
+
 # Weather CEP 🌤️
 
 Consulta temperatura atual, chance de chuva e alertas meteorológicos do INMET para qualquer CEP brasileiro. Disponível como script de linha de comando, API REST e aplicação web.
@@ -222,10 +227,6 @@ O nginx resolve o nome `backend` pela rede interna do Docker Compose, sem expor 
 
 ---
 
-## Feito com Kiro
 
-Este projeto foi criado do zero via conversação com o **[Kiro](https://kiro.dev)**, assistente de IA da AWS voltado para desenvolvimento de software. Desde a escolha das APIs até a geração de todos os arquivos de código, configuração Docker e este README, tudo foi produzido através de prompts em linguagem natural — sem edição manual de código.
-=======
-# kiro-wheather-api
-Projeto criado utilizando IDE Kiro que emprega tecnologia de IA para desenvolvimento de software
->>>>>>> origin/main
+
+
